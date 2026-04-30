@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahi — Digital Creator & Music Artist</title>
+
+  <!-- Google Fonts: Cormorant Garamond (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       CSS CUSTOM PROPERTIES — DESIGN TOKENS
+    ============================================= */
+    :root {
+      --bg:        #080808;
+      --bg-2:      #0e0e0e;
+      --bg-card:   #111111;
+      --border:    rgba(255,255,255,0.07);
+      --gold:      #c9a84c;
+      --gold-dim:  rgba(201,168,76,0.18);
+      --gold-glow: rgba(201,168,76,0.35);
+      --white:     #f4f0ea;
+      --muted:     rgba(244,240,234,0.45);
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body:    'DM Sans', sans-serif;
+      --radius:    14px;
+      --transition: 0.42s cubic-bezier(0.22,0.61,0.36,1);
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* =============================================
+       GRAIN OVERLAY (luxury texture)
+    ============================================= */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.032;
+    }
+
+    /* =============================================
+       SCROLLBAR
+    ============================================= */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+    /* =============================================
+       NAVIGATION
+    ============================================= */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 5vw;
+      background: rgba(8,8,8,0);
+      backdrop-filter: blur(0px);
+      border-bottom: 1px solid transparent;
+      transition: background var(--transition), backdrop-filter var(--transition), border-color var(--transition);
+    }
+
+    nav.scrolled {
+      background: rgba(8,8,8,0.82);
+      backdrop-filter: blur(18px);
+      border-bottom-color: var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--white);
+      transition: var(--transition);
+    }
+
+    /* Mobile nav */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: rgba(8,8,8,0.97);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close {
+      position: absolute;
+      top: 1.5rem; right: 5vw;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--muted);
+      background: none;
+      border: none;
+      color: var(--white);
+    }
+
+    /* =============================================
+       SECTION LAYOUT UTILS
+    ============================================= */
+    section {
+      padding: 7rem 5vw;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .section-label::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 2rem;
+    }
+
+    /* =============================================
+       FADE-IN ANIMATION
+    ============================================= */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =============================================
+       HERO SECTION
+    ============================================= */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 5rem;
+      max-width: 100%;
+      padding-left: 10vw;
+      padding-right: 10vw;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Ambient background glow */
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.1) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: -5%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.8rem;
+      animation: fadeSlideUp 0.9s ease both;
+      animation-delay: 0.2s;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 14vw, 11rem);
+      font-weight: 300;
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      margin-bottom: 2rem;
+      animation: fadeSlideUp 0.9s ease both;
+      animation-delay: 0.4s;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-tagline {
+      font-size: clamp(0.9rem, 2vw, 1.05rem);
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      max-width: 420px;
+      animation: fadeSlideUp 0.9s ease both;
+      animation-delay: 0.6s;
+      border-left: 1px solid var(--gold);
+      padding-left: 1.2rem;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      margin-top: 3.5rem;
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      animation: fadeSlideUp 0.9s ease both;
+      animation-delay: 0.8s;
+    }
+
+    /* Horizontal scroll indicator */
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 10vw;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: fadeSlideUp 0.9s ease both;
+      animation-delay: 1s;
+    }
+    .hero-scroll::before {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+      animation: scrollPulse 2s ease infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.2); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =============================================
+       BUTTONS
+    ============================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 2rem;
+      border-radius: 60px;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all var(--transition);
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #080808;
+    }
+    .btn-gold:hover {
+      background: #e0bc6a;
+      box-shadow: 0 0 30px var(--gold-glow), 0 4px 20px rgba(0,0,0,0.4);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px var(--gold-dim);
+    }
+
+    /* Icon inside button */
+    .btn-icon {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* =============================================
+       DIVIDER
+    ============================================= */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* =============================================
+       ABOUT SECTION
+    ============================================= */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .about-left { position: relative; }
+
+    /* Decorative square accent */
+    .about-img-wrap {
+      aspect-ratio: 3/4;
+      max-width: 320px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-img-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--gold-dim), transparent 60%);
+    }
+    .about-monogram {
+      font-family: var(--font-display);
+      font-size: 9rem;
+      font-weight: 300;
+      color: var(--gold);
+      opacity: 0.25;
+      user-select: none;
+      line-height: 1;
+    }
+    .about-img-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 60%;
+      height: 60%;
+      border-bottom: 1px solid var(--gold);
+      border-right: 1px solid var(--gold);
+      border-radius: 0 0 var(--radius) 0;
+      opacity: 0.4;
+    }
+
+    .about-right p {
+      color: var(--muted);
+      margin-bottom: 1.4rem;
+      font-size: 0.97rem;
+      line-height: 1.85;
+    }
+
+    .about-right p strong {
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 2rem;
+    }
+    .about-tag {
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 60px;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: all var(--transition);
+    }
+    .about-tag:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-dim);
+    }
+
+    /* =============================================
+       SOCIAL SECTION
+    ============================================= */
+    #social {
+      text-align: center;
+    }
+
+    .social-grid {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 3rem;
+    }
+
+    .social-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem 2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: all var(--transition);
+      min-width: 200px;
+      cursor: pointer;
+    }
+    .social-card:hover {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 20px var(--gold-dim);
+    }
+
+    .social-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .social-icon svg { width: 20px; height: 20px; fill: currentColor; }
+
+    .social-icon.ig { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color: #fff; }
+    .social-icon.fb { background: #1877f2; color: #fff; }
+    .social-icon.yt { background: #ff0000; color: #fff; }
+
+    .social-info { text-align: left; }
+    .social-info strong { display: block; font-size: 0.88rem; font-weight: 500; }
+    .social-info span { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.06em; }
+
+    /* =============================================
+       MUSIC SECTION
+    ============================================= */
+    #music {
+      text-align: center;
+    }
+
+    .music-player-wrap {
+      margin-top: 3rem;
+      position: relative;
+    }
+
+    .music-frame-border {
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 4px);
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(201,168,76,0.06);
+      position: relative;
+      aspect-ratio: 16/9;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .music-frame-border::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: calc(var(--radius) + 3px);
+      border: 1px solid var(--gold);
+      opacity: 0.15;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .music-frame-border iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .music-note {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* =============================================
+       YOUTUBE SECTION
+    ============================================= */
+    #youtube {
+      text-align: center;
+    }
+
+    .yt-card {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius)*1.5);
+      padding: 3.5rem 4rem;
+      margin-top: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      max-width: 480px;
+      width: 100%;
+    }
+    .yt-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .yt-logo {
+      width: 64px;
+      height: 64px;
+      background: #ff0000;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px rgba(255,0,0,0.35);
+    }
+    .yt-logo svg { width: 30px; height: 30px; fill: #fff; }
+
+    .yt-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-width: 300px;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    /* =============================================
+       CONTACT SECTION
+    ============================================= */
+    #contact {
+      max-width: 680px;
+    }
+
+    .contact-form {
+      margin-top: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-field label {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--white);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      resize: none;
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color: rgba(244,240,234,0.2); }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-dim);
+    }
+
+    .form-field textarea { min-height: 130px; }
+
+    .form-submit { align-self: flex-start; margin-top: 0.5rem; }
+
+    .form-success {
+      display: none;
+      padding: 1rem 1.5rem;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      max-width: 100%;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+
+    .footer-copy {
+      font-size: 0.74rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .footer-links a {
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 5vw; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      #hero { padding-left: 6vw; padding-right: 6vw; }
+      .hero-name { font-size: clamp(4rem, 17vw, 5.5rem); }
+
+      #about {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        padding-top: 5rem;
+      }
+      .about-img-wrap { max-width: 200px; margin: 0 auto; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      footer { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+
+      section { padding: 5rem 5vw; }
+
+      .yt-card { padding: 2.5rem 2rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =============================================
+       NAVIGATION
+  ============================================= -->
+  <nav id="navbar">
+    <div class="nav-logo">Mahi</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#social">Connect</a></li>
+      <li><a href="#music">Music</a></li>
+      <li><a href="#youtube">YouTube</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose">✕</button>
+    <a href="#about"   onclick="closeMobile()">About</a>
+    <a href="#social"  onclick="closeMobile()">Connect</a>
+    <a href="#music"   onclick="closeMobile()">Music</a>
+    <a href="#youtube" onclick="closeMobile()">YouTube</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+  </div>
+
+  <!-- =============================================
+       HERO SECTION
+  ============================================= -->
+  <section id="hero">
+    <p class="hero-eyebrow">Welcome to my world</p>
+    <h1 class="hero-name">Ma<em>hi</em></h1>
+    <p class="hero-tagline">Digital Creator &nbsp;·&nbsp; Music Artist &nbsp;·&nbsp; Content Builder</p>
+    <div class="hero-cta">
+      <a href="#music" class="btn btn-gold">
+        <!-- Play icon -->
+        <svg class="btn-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        Listen Now
+      </a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+    <span class="hero-scroll">Scroll</span>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- =============================================
+       ABOUT SECTION
+  ============================================= -->
+  <section id="about">
+    <div class="about-left fade-up">
+      <div class="about-img-wrap">
+        <span class="about-monogram">M</span>
+      </div>
+    </div>
+    <div class="about-right">
+      <p class="section-label fade-up">Who I am</p>
+      <h2 class="section-title fade-up">Creating at the<br/><em style="font-style:italic;color:var(--gold)">intersection</em> of<br/>sound & story</h2>
+      <p class="fade-up">
+        Hey, I'm <strong>Mahi</strong> — a student with a deep passion for the digital world. I live at the crossroads of creativity and strategy, constantly building things that blend art with impact.
+      </p>
+      <p class="fade-up">
+        I'm driven by <strong>digital marketing</strong>, where I explore how content connects with people at scale. I love crafting stories, visuals, and campaigns that feel genuine and leave an impression.
+      </p>
+      <p class="fade-up">
+        Music is my soul. As an <strong>independent music artist</strong>, I pour emotion into every track — turning personal experiences into sounds that resonate. Creating is not just what I do; it's who I am.
+      </p>
+      <div class="about-tags fade-up">
+        <span class="about-tag">Music Artist</span>
+        <span class="about-tag">Content Creator</span>
+        <span class="about-tag">Digital Marketing</span>
+        <span class="about-tag">Storyteller</span>
+        <span class="about-tag">YouTube</span>
+        <span class="about-tag">Student</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- =============================================
+       SOCIAL MEDIA SECTION
+  ============================================= -->
+  <section id="social">
+    <p class="section-label fade-up">Find Me Online</p>
+    <h2 class="section-title fade-up">Let's <em style="font-style:italic;color:var(--gold)">connect</em></h2>
+    <p style="color:var(--muted);max-width:500px;margin:0 auto;" class="fade-up">
+      Follow along for music, behind-the-scenes content, and everything in between.
+    </p>
+    <div class="social-grid">
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/hey_its_mahi__" target="_blank" rel="noopener" class="social-card fade-up">
+        <div class="social-icon ig">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </div>
+        <div class="social-info">
+          <strong>Instagram</strong>
+          <span>@hey_its_mahi__</span>
+        </div>
+      </a>
+      <!-- Facebook -->
+      <a href="https://www.facebook.com/mahi.imran.9847" target="_blank" rel="noopener" class="social-card fade-up">
+        <div class="social-icon fb">
+          <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </div>
+        <div class="social-info">
+          <strong>Facebook</strong>
+          <span>mahi.imran.9847</span>
+        </div>
+      </a>
+      <!-- YouTube -->
+      <a href="https://www.youtube.com/@oldcolony8989" target="_blank" rel="noopener" class="social-card fade-up">
+        <div class="social-icon yt">
+          <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+        </div>
+        <div class="social-info">
+          <strong>YouTube</strong>
+          <span>@oldcolony8989</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- =============================================
+       MUSIC SECTION
+  ============================================= -->
+  <section id="music">
+    <p class="section-label fade-up">Featured Track</p>
+    <h2 class="section-title fade-up">My <em style="font-style:italic;color:var(--gold)">Music</em></h2>
+    <p style="color:var(--muted);max-width:500px;margin:0 auto;" class="fade-up">
+      Turning emotions into melodies. Press play and step into my world.
+    </p>
+    <div class="music-player-wrap fade-up">
+      <div class="music-frame-border">
+        <iframe
+          src="https://www.youtube.com/embed/9qgISVfaHIY?rel=0&showinfo=0&color=white&modestbranding=1"
+          title="Mahi — Featured Track"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p class="music-note">▶ Click to play — best experienced with headphones</p>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- =============================================
+       YOUTUBE CHANNEL SECTION
+  ============================================= -->
+  <section id="youtube" style="text-align:center;">
+    <p class="section-label fade-up" style="justify-content:center;">My Channel</p>
+    <h2 class="section-title fade-up">Watch on <em style="font-style:italic;color:var(--gold)">YouTube</em></h2>
+    <p style="color:var(--muted);max-width:480px;margin:0 auto;" class="fade-up">
+      Subscribe to Old Colony for music releases, vlogs, and creative content you won't find anywhere else.
+    </p>
+    <div style="display:flex;justify-content:center;" class="fade-up">
+      <div class="yt-card">
+        <div class="yt-logo">
+          <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+        </div>
+        <p>Stay updated with new music, creative content, and everything happening at Old Colony.</p>
+        <a href="https://www.youtube.com/@oldcolony8989" target="_blank" rel="noopener" class="btn btn-gold">
+          <svg class="btn-icon" viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+          Subscribe Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- =============================================
+       CONTACT SECTION
+  ============================================= -->
+  <section id="contact">
+    <p class="section-label fade-up">Say Hello</p>
+    <h2 class="section-title fade-up">Get in <em style="font-style:italic;color:var(--gold)">touch</em></h2>
+    <p style="color:var(--muted);" class="fade-up">
+      Collaborations, features, or just want to connect? Drop a message below and I'll get back to you.
+    </p>
+
+    <form class="contact-form fade-up" id="contactForm" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" name="fname" placeholder="Your first name" required />
+        </div>
+        <div class="form-field">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" name="lname" placeholder="Your last name" />
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="your@email.com" required />
+      </div>
+      <div class="form-field">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" placeholder="What's this about?" />
+      </div>
+      <div class="form-field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Tell me what's on your mind…" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-gold form-submit">Send Message</button>
+      <div class="form-success" id="formSuccess">
+        ✓ &nbsp; Message received! I'll be in touch soon.
+      </div>
+    </form>
+  </section>
+
+  <!-- =============================================
+       FOOTER
+  ============================================= -->
+  <footer>
+    <div class="footer-logo">Mahi</div>
+    <p class="footer-copy">© 2025 Mahi. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/hey_its_mahi__" target="_blank">Instagram</a>
+      <a href="https://www.facebook.com/mahi.imran.9847" target="_blank">Facebook</a>
+      <a href="https://www.youtube.com/@oldcolony8989" target="_blank">YouTube</a>
+    </div>
+  </footer>
+
+  <!-- =============================================
+       JAVASCRIPT
+  ============================================= -->
+  <script>
+    /* --- Sticky nav with scrolled class --- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* --- Mobile menu --- */
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+
+    mobileClose.addEventListener('click', closeMobile);
+
+    function closeMobile() {
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* --- Scroll-triggered fade-up animations --- */
+    const fadeEls = document.querySelectorAll('.fade-up');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Stagger siblings inside the same section
+          const siblings = [...entry.target.parentElement.querySelectorAll('.fade-up')];
+          const idx = siblings.indexOf(entry.target);
+          entry.target.style.transitionDelay = `${idx * 0.08}s`;
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    /* --- Contact form handler (frontend only) --- */
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form    = document.getElementById('contactForm');
+      const success = document.getElementById('formSuccess');
+      const btn     = form.querySelector('button[type="submit"]');
+
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+
+      // Simulate async submission
+      setTimeout(() => {
+        form.reset();
+        success.style.display = 'block';
+        btn.textContent = 'Send Message';
+        btn.disabled = false;
+        setTimeout(() => { success.style.display = 'none'; }, 5000);
+      }, 900);
+    }
+  </script>
+
+</body>
+</html>
